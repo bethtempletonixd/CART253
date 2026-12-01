@@ -2,33 +2,24 @@
  * Beth Templeton
  * Author Name
  * 
- * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
- * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
+ * Pixel art drawing simulator. Use the mouse to click on the squares in the grid to create your own pixel art.
+ * Use the "c" key to change the colour of the fill colour. 
  */
+
+//Variables for size of squares and amount of squares in the grid.
 const grid = 25;
 const cellSize = 25;
 const cols = 25;
 const rows = 25;
 
-let fillColour = {
-    r: 255, 
-    g: 0,
-    b:0
-}
-
-let fillGreen = {
-    r: 0,
-    g: 255, 
-    b: 0
-}
-
+//for button to clear the canvas 
 let button;
 
-const squares = [];
+const squares = [];//array to hold each square in the grid
+//array to hold each fill colour 
 const paintColour = ['black', 'red', 'green', 'blue', 'magenta', 'pink', 'yellow', 'orange'];
 let paintColourIndex = 0;
 
-//let fillColour = rgb(0, 0, 0)
 /**
  * Setup size of grid and each position, colour and size of the individual
  * squares in the squares array. 
@@ -37,8 +28,9 @@ function setup() {
     createCanvas(500, 500);
     for(let x = 0; x < cols; x++){ //draw 25 columns of squares
         for(let y = 0; y < rows; y++){ //draw 25 rows of squares
-            squares.push({x: x*grid+cellSize/2, 
-                y: y*grid+cellSize/2,
+            squares.push(//add a square to the array 
+                {x: x*grid+cellSize/2, //horizontal position of square
+                y: y*grid+cellSize/2,//vertical position of square
                 width:cellSize,
                 height: cellSize,
                 colour: 'white'
@@ -46,6 +38,7 @@ function setup() {
         });
         }
     }
+    //create button to clear canvas and once pressed the grid turns back to the starting blank grid
     button = createButton('Clear canvas');
     button.position(580, 570);
     button.mousePressed(repaint);
@@ -53,7 +46,7 @@ function setup() {
 
 
 /**
- * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
+ * Draw a grid of squares
 */
 function draw() {
     background(0);
@@ -62,48 +55,36 @@ drawGrid();
 //console.log(checkOverlap);
 }
 
+//function to draw the grid with a white fill and black stroke
 function drawGrid() {
     for(let s of squares){
+        stroke(0);
         fill(s.colour);
         rect(s.x, s.y, s.width, s.height);
     }
 }
-
+//function for when button is pressed the grid fill turns back to white
 function repaint() {
     for(let s of squares){
         s.colour = 'white';
     }
 }
 
+//when mouse is pressed in a square the fill colour of the square changes to one of the colours in the array
 function mousePressed() {
     for(let s of squares){
         if(pointInRect(mouseX, mouseY, s)){
             s.colour = paintColour[paintColourIndex];
-            console.log(s.colour);
+            // console.log(s.colour);
         }
     }
 }
-
+//when key is pressed select another colour in the array
 function keyPressed () {
-    // for(let s of squares){
-    //     if(pointInRect(mouseX, mouseY, s)){
-    //         s.colour = {r:fillGreen.r, g:fillGreen.g, b:fillGreen.b};
-    //     }
-    // }
-    // colourChange();
     paintColourIndex = (paintColourIndex + 1) % paintColour.length;
-    // if(paintColourIndex >= paintColour.length){
-    //     paintColourIndex = 0;
-    // }
 }
 
-function colourChange() {
-    let currentColour = paintColour[paintColourIndex];
-    for(let s of squares){
-        s.colour = currentColour;
-    }
-}
-
+//function to check if mouse is inside square
 function pointInRect(px, py, r) {
   return (px > r.x -r.width/2 && px < r.x + r.width/2 && py > r.y-r.height/2 && py < r.y+r.height/2);
 }
