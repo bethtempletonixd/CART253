@@ -130,3 +130,6 @@ Link to my [Reflective Journal](./journal.md)
 [Code](https://github.com/bethtempletonixd/CART253/tree/main/prototypes/Arrays/arrays-prototype03)
 
 ![Prototype03](./images/arrays-prototype03.png)
+
+[FinalPrototype](/final/finalProject/)
+[Code](https://github.com/bethtempletonixd/CART253/tree/main/final/finalProject)
