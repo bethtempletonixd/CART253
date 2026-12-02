@@ -81,7 +81,10 @@ function mousePressed() {
 }
 //when key is pressed select another colour in the array
 function keyPressed () {
-    paintColourIndex = (paintColourIndex + 1) % paintColour.length;
+    if(key === "r"){
+    // paintColourIndex = (paintColourIndex + 1) % paintColour.length;
+    paintColourIndex = 1;
+    }
 }
 
 //function to check if mouse is inside square
