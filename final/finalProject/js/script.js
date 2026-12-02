@@ -81,9 +81,29 @@ function mousePressed() {
 }
 //when key is pressed select another colour in the array
 function keyPressed () {
+    if(key === "k"){
+        paintColourIndex = 0; //change colour to black
+    }
     if(key === "r"){
-    // paintColourIndex = (paintColourIndex + 1) % paintColour.length;
-    paintColourIndex = 1;
+    paintColourIndex = 1; //change colour to red
+    }
+    if(key === "g"){
+        paintColourIndex = 2;//change colour to green
+    }
+    if(key === "b"){
+        paintColourIndex = 3;//change colour to blue
+    }
+    if(key === "m"){
+        paintColourIndex = 4;//change colour to magenta
+    }
+    if(key === "p"){
+        paintColourIndex = 5;//change colour to pink
+    }
+    if(key === "y"){
+        paintColourIndex = 6;//change colour to yellow
+    }
+    if(key === "o"){
+        paintColourIndex = 7;//change colour to orange
     }
 }
 
