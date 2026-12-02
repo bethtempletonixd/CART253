@@ -3,7 +3,15 @@
  * Author Name
  * 
  * Pixel art drawing simulator. Use the mouse to click on the squares in the grid to create your own pixel art.
- * Use the "c" key to change the colour of the fill colour. 
+ * Use certain keys on the keyboard to select a specific fill colour.
+ * k = black
+ * r = red
+ * g = green
+ * b = blue 
+ * m = magenta
+ * p = pink
+ * y = yellow
+ * o = orange 
  */
 
 //Variables for size of squares and amount of squares in the grid.
