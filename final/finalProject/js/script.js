@@ -56,6 +56,13 @@ function setup() {
     button = createButton('Clear canvas');
     button.position(580, 570);
     button.mousePressed(repaint);
+
+    loadFont('/assets/PressStart2P-Regular.ttf', font=> {
+        fill(0);
+        textFont(font);
+        textSize(20);
+        text('Pixel Art', 250, 250);
+    });
 }
 
 
