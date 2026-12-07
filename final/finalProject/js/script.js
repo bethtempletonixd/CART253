@@ -11,7 +11,8 @@
  * m = magenta
  * p = pink
  * y = yellow
- * o = orange 
+ * o = orange
+ * 
  */
 
 //Variables for size of squares and amount of squares in the grid.
@@ -25,8 +26,13 @@ let button;
 
 const squares = [];//array to hold each square in the grid
 //array to hold each fill colour 
-const paintColour = ['black', 'red', 'green', 'blue', 'magenta', 'pink', 'yellow', 'orange'];
+const paintColour = ['black', 'red', 'green', 'blue', 'magenta', 'deepPink', 'yellow', 'orange'];
 let paintColourIndex = 0;
+
+let textPosition = {
+    x: 350,
+    y: 465
+}
 
 /**
  * Setup size of grid and each position, colour and size of the individual
@@ -61,6 +67,29 @@ function draw() {
 rectMode(CENTER);
 drawGrid();
 //console.log(checkOverlap);
+
+push();
+fill(255);
+noStroke();
+rect(250, 475, 500, 50);
+textSize(10);
+fill('black');
+text("k = Black", textPosition.x, textPosition.y);
+fill('red');
+text("r = Red", textPosition.x, textPosition.y+10);
+fill('blue');
+text("b = Blue", textPosition.x, textPosition.y+20);
+fill('green');
+text("g = Green", textPosition.x, textPosition.y+30);
+fill('magenta');
+text("m = Magenta", textPosition.x+60, textPosition.y);
+fill('deepPink');
+text("p = Pink", textPosition.x+60, textPosition.y+10);
+fill('yellow');
+text("y = Yellow", textPosition.x+60, textPosition.y+20);
+fill('orange');
+text("o = Orange", textPosition.x+60, textPosition.y+30);
+pop();
 }
 
 //function to draw the grid with a white fill and black stroke
