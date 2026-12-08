@@ -30,15 +30,16 @@ const paintColour = ['black', 'red', 'green', 'blue', 'magenta', 'deepPink', 'ye
 let paintColourIndex = 0;
 
 let textPosition = {
-    x: 350,
+    x: 280,
     y: 465
 }
+let myFont; 
 
 /**
  * Setup size of grid and each position, colour and size of the individual
  * squares in the squares array. 
 */
-function setup() {
+async function setup() {
     createCanvas(500, 500);
     for(let x = 0; x < cols; x++){ //draw 25 columns of squares
         for(let y = 0; y < rows; y++){ //draw 25 rows of squares
@@ -57,12 +58,7 @@ function setup() {
     button.position(580, 570);
     button.mousePressed(repaint);
 
-    loadFont('/assets/PressStart2P-Regular.ttf', font=> {
-        fill(0);
-        textFont(font);
-        textSize(20);
-        text('Pixel Art', 250, 250);
-    });
+    myFont = await loadFont("assets/PressStart2P-Regular.ttf");
 }
 
 
@@ -74,29 +70,7 @@ function draw() {
 rectMode(CENTER);
 drawGrid();
 //console.log(checkOverlap);
-
-push();
-fill(255);
-noStroke();
-rect(250, 475, 500, 50);
-textSize(10);
-fill('black');
-text("k = Black", textPosition.x, textPosition.y);
-fill('red');
-text("r = Red", textPosition.x, textPosition.y+10);
-fill('blue');
-text("b = Blue", textPosition.x, textPosition.y+20);
-fill('green');
-text("g = Green", textPosition.x, textPosition.y+30);
-fill('magenta');
-text("m = Magenta", textPosition.x+60, textPosition.y);
-fill('deepPink');
-text("p = Pink", textPosition.x+60, textPosition.y+10);
-fill('yellow');
-text("y = Yellow", textPosition.x+60, textPosition.y+20);
-fill('orange');
-text("o = Orange", textPosition.x+60, textPosition.y+30);
-pop();
+instructions();
 }
 
 //function to draw the grid with a white fill and black stroke
@@ -154,4 +128,35 @@ function keyPressed () {
 //function to check if mouse is inside square
 function pointInRect(px, py, r) {
   return (px > r.x -r.width/2 && px < r.x + r.width/2 && py > r.y-r.height/2 && py < r.y+r.height/2);
+}
+
+function instructions() {
+    push();
+    fill(255);
+    noStroke();
+    rect(250, 475, 500, 50);
+    textFont(myFont);
+    textSize(8);
+    fill('black');
+    text("k = Black", textPosition.x, textPosition.y);
+    fill('red');
+    text("r = Red", textPosition.x, textPosition.y+10);
+    fill('blue');
+    text("b = Blue", textPosition.x, textPosition.y+20);
+    fill('green');
+    text("g = Green", textPosition.x, textPosition.y+30);
+    fill('magenta');
+    text("m = Magenta", textPosition.x+100, textPosition.y);
+    fill('deepPink');
+    text("p = Pink", textPosition.x+100, textPosition.y+10);
+    fill('yellow');
+    text("y = Yellow", textPosition.x+100, textPosition.y+20);
+    fill('orange');
+    text("o = Orange", textPosition.x+100, textPosition.y+30);
+    pop();
+    push();
+    textFont(myFont, 20);
+    fill(0);
+    text("Pixel Art", 20, 480);
+    pop();
 }
