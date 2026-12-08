@@ -135,5 +135,5 @@ Link to my [Reflective Journal](./journal.md)
 
 [Code](https://github.com/bethtempletonixd/CART253/tree/main/final/finalProject)
 
-![FinalPrototype](./images/finalPrototype-drawing.png)
 ![FinalPrototype](./images/finalPrototype-grid.png)
+![FinalPrototype](./images/finalPrototype-drawing.png)
