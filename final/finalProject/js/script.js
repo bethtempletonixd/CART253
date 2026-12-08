@@ -57,7 +57,7 @@ async function setup() {
     button = createButton('Clear canvas');
     button.position(580, 570);
     button.mousePressed(repaint);
-
+    //add font from google fonts
     myFont = await loadFont("assets/PressStart2P-Regular.ttf");
 }
 
@@ -130,6 +130,7 @@ function pointInRect(px, py, r) {
   return (px > r.x -r.width/2 && px < r.x + r.width/2 && py > r.y-r.height/2 && py < r.y+r.height/2);
 }
 
+//add text to explain what each key on the keyboard does to change the colour and give my work a title
 function instructions() {
     push();
     fill(255);
