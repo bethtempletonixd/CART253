@@ -1,6 +1,6 @@
 /**
  * Beth Templeton
- * Author Name
+ * Pixel Art
  * 
  * Pixel art drawing simulator. Use the mouse to click on the squares in the grid to create your own pixel art.
  * Use certain keys on the keyboard to select a specific fill colour.
@@ -30,10 +30,17 @@ const paintColour = ['black', 'red', 'green', 'blue', 'magenta', 'deepPink', 'ye
 let paintColourIndex = 0;
 
 let textPosition = {
-    x: 280,
+    x: 310,
     y: 465
 }
 let myFont; 
+
+const clearButton = {
+    x: 250,
+    y: 480,
+    width: 80, 
+    height: 30
+}
 
 /**
  * Setup size of grid and each position, colour and size of the individual
@@ -53,10 +60,6 @@ async function setup() {
         });
         }
     }
-    //create button to clear canvas and once pressed the grid turns back to the starting blank grid
-    button = createButton('Clear canvas');
-    button.position(580, 570);
-    button.mousePressed(repaint);
     //add font from google fonts
     myFont = await loadFont("assets/PressStart2P-Regular.ttf");
 }
@@ -71,6 +74,7 @@ rectMode(CENTER);
 drawGrid();
 //console.log(checkOverlap);
 instructions();
+repaint();
 }
 
 //function to draw the grid with a white fill and black stroke
@@ -83,9 +87,19 @@ function drawGrid() {
 }
 //function for when button is pressed the grid fill turns back to white
 function repaint() {
+    push();
+    fill(0);
+    rect(clearButton.x, clearButton.y, clearButton.width, clearButton.height);
+    fill(255);
+    textFont(myFont);
+    textAlign(CENTER, CENTER);
+    text("CLEAR", clearButton.x, clearButton.y);
+    pop();
+    if(mouseIsPressed && pointInRect(mouseX, mouseY, clearButton)){
     for(let s of squares){
         s.colour = 'white';
     }
+}
 }
 
 //when mouse is pressed in a square the fill colour of the square changes to one of the colours in the array
@@ -130,6 +144,7 @@ function pointInRect(px, py, r) {
   return (px > r.x -r.width/2 && px < r.x + r.width/2 && py > r.y-r.height/2 && py < r.y+r.height/2);
 }
 
+
 //add text to explain what each key on the keyboard does to change the colour and give my work a title
 function instructions() {
     push();
@@ -147,13 +162,13 @@ function instructions() {
     fill('green');
     text("g = Green", textPosition.x, textPosition.y+30);
     fill('magenta');
-    text("m = Magenta", textPosition.x+100, textPosition.y);
+    text("m = Magenta", textPosition.x+90, textPosition.y);
     fill('deepPink');
-    text("p = Pink", textPosition.x+100, textPosition.y+10);
+    text("p = Pink", textPosition.x+90, textPosition.y+10);
     fill('yellow');
-    text("y = Yellow", textPosition.x+100, textPosition.y+20);
+    text("y = Yellow", textPosition.x+90, textPosition.y+20);
     fill('orange');
-    text("o = Orange", textPosition.x+100, textPosition.y+30);
+    text("o = Orange", textPosition.x+90, textPosition.y+30);
     pop();
     push();
     textFont(myFont, 20);
